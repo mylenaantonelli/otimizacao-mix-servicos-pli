@@ -42,9 +42,9 @@ servicos_habilitados = {
     ]
 }
 
-# Lucro Líquido unitário por profissional e serviço (L_{i,k})
+# Resultado Econômico unitário por profissional e serviço (R_{i,k})
 # Valores ajustados proporcionalmente para preservação do sigilo dos dados comerciais reais
-lucro = {
+resultado_economico = {
     # Proprietaria 1
     ("Proprietaria_1", "Escova"): 53.03, ("Proprietaria_1", "Corte_Curto"): 50.84, ("Proprietaria_1", "Corte_Medio_Longo"): 63.50,
     ("Proprietaria_1", "Aplicacao_Coloracao"): 124.77, ("Proprietaria_1", "Retoque_Coloracao"): 81.39, 
@@ -209,7 +209,7 @@ for k in profissionais:
 
 
 # Função Objetivo
-modelo += pulp.lpSum([lucro[(k, i)] * x[(i, k)] for k in profissionais for i in servicos_habilitados[k]]), "Maximizar_Lucro_Mensal"
+modelo += pulp.lpSum([resultado_economico[(k, i)] * x[(i, k)] for k in profissionais for i in servicos_habilitados[k]]), "Maximizar_Resultado_Economico_Mensal"
 
 # Restrições de Tempo (k, i)
 for k in profissionais:
@@ -240,8 +240,8 @@ for k in profissionais:
         qtde = int(x[(i, k)].varValue)
         print(f"  {i}: {qtde} atendimentos")
 
-lucro_maximo = pulp.value(modelo.objective)
-print(f"\nLucro Máximo Mensal (Z): R$ {lucro_maximo:.2f}")
+resultado_economico_maximo = pulp.value(modelo.objective)
+print(f"\nResultado Econômico Máximo Mensal (Z): R$ {resultado_economico_maximo:.2f}")
 
 print("\nChecagem de Tempo:")
 for k in profissionais:
